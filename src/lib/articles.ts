@@ -51,6 +51,14 @@ export const tabs: { id: TabId; label: string; blurb?: string }[] = [
 
 const unsorted: Article[] = [
   {
+    title: "Driving for two: 30 minutes with a Waymo on my tail",
+    url: "/blog/waymo/",
+    outlet: "Essay",
+    logo: "/icon.svg",
+    date: "2026-12-06",
+    projects: ["writing"],
+  },
+  {
     title: "On deliberate spelling mistakes",
     url: "/blog/spelling-mistakes/",
     outlet: "Essay",
