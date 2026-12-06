@@ -15,6 +15,8 @@ export type Post = {
   date: string;
   /** Share-card picture in scripts/og/ (frontmatter `card`); defaults to the portrait. */
   cardImage?: string;
+  /** False when the share card should show only the title (frontmatter `card_dek: false`). */
+  cardDek: boolean;
   readingMinutes: number;
   toc: TocItem[];
   blocks: Block[];

@@ -2,6 +2,7 @@
 title: Driving for two: 30 minutes with a Waymo on my tail
 date: 2026-12-06
 card: waymo.png
+card_dek: false
 ---
 
 I spent 30 minutes driving through Central London with a Waymo directly behind me, and by the end I had changed my driving to accommodate it.
