@@ -37,7 +37,7 @@ It was not at all protective of its position on the road, or its lane. When I in
 
 All this said, I’m very excited for Waymos in London. They’re an excellent technology, which will make it easier to travel around the city safely.
 
-Ultimately, I think the question isn’t whether Waymos will change London. It’s whether Waymos learn to drive like Londoners, or if Londoners learn to drive like Waymos.
+Ultimately, I think the question isn’t whether Waymos will change London. It is: Will Waymos learn to drive like Londoners, or will Londoners learn to drive like Waymos?
 
 Given my experience this Sunday afternoon, I think it’s likely to be the latter.
 
