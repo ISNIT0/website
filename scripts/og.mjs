@@ -13,7 +13,19 @@ const fonts = [
   { name: "Inria Serif", data: asset("InriaSerif-Light.ttf"), weight: 300, style: "normal" },
   { name: "Inria Serif", data: asset("InriaSerif-Regular.ttf"), weight: 400, style: "normal" },
 ];
-const portrait = `data:image/png;base64,${asset("joe-reeve.png").toString("base64")}`;
+const dataUri = (name) => `data:image/png;base64,${asset(name).toString("base64")}`;
+const portrait = { src: dataUri("joe-reeve.png"), width: 456, height: 536, style: { position: "absolute", right: 24, bottom: 0 } };
+
+/** A post's own picture (scripts/og/<image>), fitted into the portrait's corner and centred in it. */
+const BOX = 420;
+function picture(image) {
+  if (!image) return portrait;
+  const png = asset(image);
+  const w = png.readUInt32BE(16), h = png.readUInt32BE(20);
+  const scale = Math.min(BOX / w, BOX / h);
+  const width = Math.round(w * scale), height = Math.round(h * scale);
+  return { src: dataUri(image), width, height, style: { position: "absolute", right: 32 + (BOX - width) / 2, top: (630 - height) / 2 } };
+}
 
 const el = (type, style, children) => ({ type, props: { style, children } });
 
@@ -25,10 +37,11 @@ const titleSize = (title, big) =>
   big ? 104 : title.length > 60 ? 54 : title.length > 36 ? 64 : 76;
 
 /**
- * @param {{ eyebrow: string; title: string; dek?: string; big?: boolean; footer?: string }} card
+ * @param {{ eyebrow: string; title: string; dek?: string; big?: boolean; footer?: string; image?: string }} card
  * @returns {Promise<Buffer>} PNG
  */
-export async function renderCard({ eyebrow: top, title, dek, big = false, footer = "Joe Reeve · simmsreeve.com" }) {
+export async function renderCard({ eyebrow: top, title, dek, big = false, footer = "Joe Reeve · simmsreeve.com", image }) {
+  const pic = picture(image);
   const tree = el(
     "div",
     {
@@ -44,12 +57,7 @@ export async function renderCard({ eyebrow: top, title, dek, big = false, footer
     [
       {
         type: "img",
-        props: {
-          src: portrait,
-          width: 456,
-          height: 536,
-          style: { position: "absolute", right: 24, bottom: 0 },
-        },
+        props: pic,
       },
       el(
         "div",
@@ -57,7 +65,7 @@ export async function renderCard({ eyebrow: top, title, dek, big = false, footer
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          width: 780,
+          width: image ? 730 : 780,
           height: "100%",
           padding: "72px 0 64px 80px",
         },
@@ -75,7 +83,7 @@ export async function renderCard({ eyebrow: top, title, dek, big = false, footer
               title,
             ),
             dek
-              ? el("div", { marginTop: 26, fontSize: 30, lineHeight: 1.35, color: "#4b5563", whiteSpace: "pre-line" }, dek)
+              ? el("div", { marginTop: 26, fontSize: image ? 27 : 30, lineHeight: 1.35, color: "#4b5563", whiteSpace: "pre-line" }, dek)
               : null,
           ].filter(Boolean)),
           el("div", { display: "flex", alignItems: "center" }, [

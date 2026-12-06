@@ -141,6 +141,7 @@ export async function parsePost(src: string, slug: string): Promise<Post> {
     dek: data.dek ?? firstSentence(body),
     showDek: Boolean(data.dek),
     date: data.date,
+    cardImage: data.card,
     readingMinutes: Math.max(1, Math.round(words / 230)),
     toc,
     blocks,

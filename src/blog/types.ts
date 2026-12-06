@@ -13,6 +13,8 @@ export type Post = {
   /** False when the post has no subtitle; dek is then only the share description. */
   showDek: boolean;
   date: string;
+  /** Share-card picture in scripts/og/ (frontmatter `card`); defaults to the portrait. */
+  cardImage?: string;
   readingMinutes: number;
   toc: TocItem[];
   blocks: Block[];
