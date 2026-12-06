@@ -677,3 +677,15 @@
     scroll-behavior: auto;
   }
 }
+
+/* Inline looping clips (silent, autoplay like a GIF) */
+.post-video {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0.25em auto 1.6em;
+  border-radius: 8px;
+  background: #ececec;
+}
