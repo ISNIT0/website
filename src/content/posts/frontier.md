@@ -26,7 +26,7 @@ Closer to the line, often straddling the line, is the next tier - bundled tasks.
 
 Bundled tasks are made up of lots of smaller tasks, some of which are single and verifiable, others are not. The interesting feature of bundled tasks is that unless you automate every sub-task, the automation isn’t helpful, because the final un-automated components need context from all the other sub-tasks.
 
-## The easy work is already automated
+## The automatable work is already automated
 
 You may be thinking then, “all those people who carry out single verifiable tasks are about to lose their jobs. This is awful!”
 
