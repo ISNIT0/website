@@ -689,3 +689,12 @@
   border-radius: 8px;
   background: #ececec;
 }
+
+/* Static figures (diagrams) */
+.post-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.25em auto 1.6em;
+  border-radius: 8px;
+}

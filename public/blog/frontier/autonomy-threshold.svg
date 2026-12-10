@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" font-family="'Inria Serif', Georgia, 'Times New Roman', serif" role="img" aria-labelledby="t">
+  <title id="t">The autonomy threshold: single verifiable tasks sit below it; bundled tasks straddle it, held above the line by their last unverifiable task.</title>
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="660" fill="#faf9f6"/>
+
+  <!-- zone labels -->
+  <text x="60" y="84" font-size="34" fill="#6b6b6b">Needs a human</text>
+  <text x="60" y="122" font-size="26" fill="#9a968c">high context, hard to verify</text>
+  <text x="60" y="600" font-size="34" fill="#6b6b6b">Automatable</text>
+  <text x="60" y="636" font-size="26" fill="#9a968c">low context, easy to verify</text>
+
+  <!-- threshold -->
+  <line x1="40" y1="300" x2="1040" y2="300" stroke="#000" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="60" y="282" font-size="32" font-style="italic">the autonomy threshold</text>
+
+  <!-- single verifiable tasks -->
+  <g fill="#000">
+    <rect x="300" y="396" width="44" height="44" rx="4"/>
+    <rect x="360" y="396" width="44" height="44" rx="4"/>
+    <rect x="330" y="452" width="44" height="44" rx="4"/>
+  </g>
+  <text x="352" y="540" font-size="30" text-anchor="middle">Single, verifiable tasks</text>
+
+  <!-- bundled task -->
+  <rect x="560" y="150" width="260" height="370" rx="16" fill="none" stroke="#000" stroke-width="3"/>
+  <text x="690" y="562" font-size="30" text-anchor="middle">A bundled task</text>
+  <g fill="#000">
+    <rect x="596" y="340" width="44" height="44" rx="4"/>
+    <rect x="660" y="340" width="44" height="44" rx="4"/>
+    <rect x="724" y="340" width="44" height="44" rx="4"/>
+    <rect x="596" y="404" width="44" height="44" rx="4"/>
+    <rect x="660" y="404" width="44" height="44" rx="4"/>
+    <rect x="724" y="404" width="44" height="44" rx="4"/>
+  </g>
+  <rect x="660" y="190" width="44" height="44" rx="4" fill="url(#hatch)" stroke="#000" stroke-width="3"/>
+  <path d="M716 212 C 770 212, 800 180, 836 160" fill="none" stroke="#000" stroke-width="2"/>
+  <text x="842" y="140" font-size="27">the last</text>
+  <text x="842" y="174" font-size="27">unverifiable task</text>
+</svg>
