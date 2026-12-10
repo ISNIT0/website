@@ -32,7 +32,7 @@ You may be thinking then, “all those people who carry out single verifiable ta
 
 But it turns out those tasks are already automated, and have been for decades. Capitalism has been highly effective at directing human intelligence at automating business processes for much longer than LLMs have existed.
 
-The businesses that make your life work - ensure goods get moved around, your medicine is manufactured, and the raw materials needed for society are mined - are already automated. They’ve been automated for decades, using computer systems you’ve probably never heard of, in programming languages you’ve probably never heard of.
+Think about the businesses that make your life work: the ones that move goods around, manufacture your medicine, and mine the raw materials society depends on. They’re already automated. They’ve been automated for decades, using computer systems you’ve probably never heard of, in programming languages you’ve probably never heard of.
 
 There is no massive untapped pool of eminently automatable jobs, if only the big enterprises “would just adopt AI”.
 
