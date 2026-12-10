@@ -14,6 +14,8 @@ They’re both wrong.
 
 The truth is, even with “god-like AI”, it’s going to be extremely difficult and time-consuming to “automate the work”.
 
+## The autonomy threshold
+
 In Messy Jobs, Jin Li, Luis Garicano, and Yanhui Wu describe the “autonomy threshold” - a conceptual line below which jobs can be automated by AI, and above which they can’t be.
 
 <img class="post-figure" src="/blog/frontier/autonomy-threshold.svg" width="1080" height="660" alt="Diagram: a dashed line marks the autonomy threshold. Single, verifiable tasks sit below it. A bundled task straddles it: most of its sub-tasks are below the line, but its last unverifiable task sits above.">
@@ -24,6 +26,8 @@ Closer to the line, often straddling the line, is the next tier - bundled tasks.
 
 Bundled tasks are made up of lots of smaller tasks, some of which are single and verifiable, others are not. The interesting feature of bundled tasks is that unless you automate every sub-task, the automation isn’t helpful, because the final un-automated components need context from all the other sub-tasks.
 
+## The easy work is already automated
+
 You may be thinking then, “all those people who carry out single verifiable tasks are about to lose their jobs. This is awful!”
 
 But it turns out those tasks are already automated, and have been for decades. Capitalism has been highly effective at directing human intelligence at automating business processes for much longer than LLMs have existed.
@@ -31,6 +35,8 @@ But it turns out those tasks are already automated, and have been for decades. C
 The businesses that make your life work - ensure goods get moved around, your medicine is manufactured, and the raw materials needed for society are mined - are already automated. They’ve been automated for decades, using computer systems you’ve probably never heard of, in programming languages you’ve probably never heard of.
 
 There is no massive untapped pool of eminently automatable jobs, if only the big enterprises “would just adopt AI”.
+
+## The moat is context (and lorries)
 
 You may retort: “surely this means small companies can compete more effectively”.
 
@@ -43,6 +49,8 @@ In the software world, we often would have one product manager directing the wor
 That’s DHL’s real moat: (1) knowing what processes need to exist, and what outcomes are correct, and (2) having lots of lorries.
 
 Neither Anthropic nor some plucky 25-year-old with a Claude subscription, even with access to some next-gen model, is going to be able to compete on either of these. They’re extremely high-context, and are the result of hard-won lessons and hard-fought battles.
+
+## The real frontier
 
 The real AI frontier is not the edge of AI capability, it’s the edge of implementation.
 
