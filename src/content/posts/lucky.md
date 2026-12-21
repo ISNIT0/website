@@ -2,6 +2,7 @@
 title: Lucky
 date: 2026-12-21
 card: lucky.png
+dek: I hope Anthropic doesn’t ruin it.
 ---
 
 I feel very lucky to live in a world where AI can exist.
