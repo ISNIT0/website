@@ -14,7 +14,7 @@ export const ogCards = [
     big: true,
     footer: "simmsreeve.com",
   },
-  ...posts.map((p) => ({ name: p.slug, eyebrow: `Essay · ${formatDate(p.date)}`, title: p.title, dek: p.cardDek ? (p.cardText ?? p.dek) : undefined, image: p.cardImage })),
+  ...posts.map((p) => ({ name: p.slug, eyebrow: `Essay · ${formatDate(p.date)}`, title: p.title, dek: p.cardDek ? p.description : undefined, image: p.cardImage })),
 ];
 
 export const routes = ["/", ...posts.map((p) => postPath(p.slug))];
@@ -32,13 +32,14 @@ export function postHead(post: Post) {
   const url = `${SITE}${postPath(post.slug)}`;
   const title = `${post.title} · Joe Reeve`;
   const image = `${SITE}/og/${post.slug}.png`;
-  const imageAlt = `${post.title}: ${post.dek}`;
+  const description = post.description.replace(/\n/g, " ");
+  const imageAlt = `${post.title}: ${description}`;
   return [
     `<title>${esc(title)}</title>`,
-    `<meta name="description" content="${esc(post.dek)}" />`,
+    `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:title" content="${esc(post.title)}" />`,
-    `<meta property="og:description" content="${esc(post.dek)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:site_name" content="Joe Reeve" />`,
     `<meta property="og:locale" content="en_GB" />`,
@@ -53,14 +54,14 @@ export function postHead(post: Post) {
     `<meta name="author" content="Joe Reeve" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(post.title)}" />`,
-    `<meta name="twitter:description" content="${esc(post.dek)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     `<meta name="twitter:image:alt" content="${esc(imageAlt)}" />`,
     `<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: post.title,
-      description: post.dek,
+      description,
       datePublished: post.date,
       image: image,
       author: { "@type": "Person", name: "Joe Reeve", url: `${SITE}/` },

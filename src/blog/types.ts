@@ -12,13 +12,13 @@ export type Post = {
   dek: string;
   /** False when the post has no subtitle; dek is then only the share description. */
   showDek: boolean;
+  /** Share text: meta descriptions and the card subtitle (frontmatter `description`, `\n` for a card line break); defaults to dek. */
+  description: string;
   date: string;
   /** Share-card picture in scripts/og/ (frontmatter `card`); defaults to the portrait. */
   cardImage?: string;
   /** False when the share card should show only the title (frontmatter `card_dek: false`). */
   cardDek: boolean;
-  /** The share card's own subtitle (frontmatter `card_dek: <text>`, `\n` for a line break); defaults to dek. */
-  cardText?: string;
   readingMinutes: number;
   toc: TocItem[];
   blocks: Block[];

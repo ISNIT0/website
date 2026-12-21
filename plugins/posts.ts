@@ -139,12 +139,12 @@ export async function parsePost(src: string, slug: string): Promise<Post> {
     title: data.title,
     // No subtitle: share text falls back to the opening sentence.
     dek: data.dek ?? firstSentence(body),
+    // Share text (meta descriptions and the card); `\n` breaks the line on the card.
+    description: data.description?.replace(/\\n/g, "\n") ?? data.dek ?? firstSentence(body),
     showDek: Boolean(data.dek),
     date: data.date,
     cardImage: data.card,
     cardDek: data.card_dek !== "false",
-    // `card_dek: <text>` sets the card's own subtitle; `\n` breaks the line.
-    cardText: data.card_dek && data.card_dek !== "false" ? data.card_dek.replace(/\\n/g, "\n") : undefined,
     readingMinutes: Math.max(1, Math.round(words / 230)),
     toc,
     blocks,
