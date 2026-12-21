@@ -17,4 +17,4 @@ There are many small decisions that could have led to a dead end in human progre
 
 We are very lucky to live in this version of history.
 
-I hope Anthropic don’t bring an end to our luck.
+I hope Anthropic don’t [bring an end to our luck](https://x.com/Sam_McCandlish/status/2134118897267728668).
