@@ -14,7 +14,7 @@ export const ogCards = [
     big: true,
     footer: "simmsreeve.com",
   },
-  ...posts.map((p) => ({ name: p.slug, eyebrow: `Essay · ${formatDate(p.date)}`, title: p.title, dek: p.cardDek ? p.dek : undefined, image: p.cardImage })),
+  ...posts.map((p) => ({ name: p.slug, eyebrow: `Essay · ${formatDate(p.date)}`, title: p.title, dek: p.cardDek ? (p.cardText ?? p.dek) : undefined, image: p.cardImage })),
 ];
 
 export const routes = ["/", ...posts.map((p) => postPath(p.slug))];

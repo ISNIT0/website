@@ -17,6 +17,8 @@ export type Post = {
   cardImage?: string;
   /** False when the share card should show only the title (frontmatter `card_dek: false`). */
   cardDek: boolean;
+  /** The share card's own subtitle (frontmatter `card_dek: <text>`, `\n` for a line break); defaults to dek. */
+  cardText?: string;
   readingMinutes: number;
   toc: TocItem[];
   blocks: Block[];
