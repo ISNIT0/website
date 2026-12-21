@@ -51,6 +51,14 @@ export const tabs: { id: TabId; label: string; blurb?: string }[] = [
 
 const unsorted: Article[] = [
   {
+    title: "Lucky",
+    url: "/blog/lucky/",
+    outlet: "Essay",
+    logo: "/icon.svg",
+    date: "2026-12-21",
+    projects: ["writing"],
+  },
+  {
     title: "The Frontier is Not What it Seems",
     url: "/blog/frontier/",
     outlet: "Essay",
