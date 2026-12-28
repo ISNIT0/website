@@ -3,8 +3,9 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import { hasPreviewKey, previewFor } from "./blog/previews";
 import { startGlass } from "./lib/glass";
+import { startMeta } from "./lib/meta";
 
-// No cookie banner: cookieless for everyone, visits still recorded for replay.
+// The cookie question below is only about Meta: this stays cookieless for everyone, visits still recorded for replay.
 startGlass(false);
 
 const root = document.getElementById("root")!;
@@ -43,3 +44,6 @@ if (content) {
   if (isPrerendered()) hydrateRoot(root, app);
   else createRoot(root).render(app);
 }
+
+// Last, so the page is there before the question about it.
+startMeta();
