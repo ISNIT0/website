@@ -51,6 +51,14 @@ export const tabs: { id: TabId; label: string; blurb?: string }[] = [
 
 const unsorted: Article[] = [
   {
+    title: "Science Has a Coordination Problem",
+    url: "/blog/science/",
+    outlet: "Essay",
+    logo: "/icon.svg",
+    date: "2026-12-28",
+    projects: ["writing"],
+  },
+  {
     title: "Lucky",
     url: "/blog/lucky/",
     outlet: "Essay",
