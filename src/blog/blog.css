@@ -717,6 +717,10 @@
   margin: 0.25em auto 1.6em;
   border-radius: 8px;
 }
+/* For images with a white edge that would otherwise melt into the page. */
+.post-figure-framed {
+  border: 1px solid #e4e4e4;
+}
 
 /* Footnotes as hover cards (posts plugin: `[words][^id]`). The words get a wavy
    underline; hovering or focusing them (tap on phones) opens the note.
