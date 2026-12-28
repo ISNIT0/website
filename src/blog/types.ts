@@ -15,10 +15,14 @@ export type Post = {
   /** Share text: meta descriptions and the card subtitle (frontmatter `description`, `\n` for a card line break); defaults to dek. */
   description: string;
   date: string;
+  /** Eyebrow label: "Essay" unless frontmatter `kind` says otherwise (e.g. "Story"). */
+  kind: string;
   /** Share-card picture in scripts/og/ (frontmatter `card`); defaults to the portrait. */
   cardImage?: string;
   /** False when the share card should show only the title (frontmatter `card_dek: false`). */
   cardDek: boolean;
+  /** False when the opening paragraph should not get a drop cap (frontmatter `drop_cap: false`). */
+  dropCap: boolean;
   readingMinutes: number;
   toc: TocItem[];
   blocks: Block[];

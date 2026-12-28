@@ -5,6 +5,14 @@ import { formatDate } from "./lib/articles";
 const SITE = "https://simmsreeve.com";
 
 /** Share cards for prerender.mjs to draw: written to out/og/<name>.png. */
+export const cardFor = (p: Post) => ({
+  name: p.slug,
+  eyebrow: `${p.kind} · ${formatDate(p.date)}`,
+  title: p.title,
+  dek: p.cardDek ? p.description : undefined,
+  image: p.cardImage,
+});
+
 export const ogCards = [
   {
     name: "home",
@@ -14,7 +22,7 @@ export const ogCards = [
     big: true,
     footer: "simmsreeve.com",
   },
-  ...posts.map((p) => ({ name: p.slug, eyebrow: `Essay · ${formatDate(p.date)}`, title: p.title, dek: p.cardDek ? p.description : undefined, image: p.cardImage })),
+  ...posts.map(cardFor),
 ];
 
 export const routes = ["/", ...posts.map((p) => postPath(p.slug))];
@@ -29,6 +37,23 @@ const esc = (s: string) =>
 
 /** Head tags for a post page. The homepage keeps the ones in index.html. */
 export function postHead(post: Post) {
+  return postHeadTags(post).join("\n    ");
+}
+
+/**
+ * Head tags for an unlisted preview post: the 404 page's title, noindex, and only the
+ * share tags, so a preview link pasted into a chat shows the card. No canonical or
+ * structured data, and og:url is the bare URL (the key stays out of the page).
+ */
+export function previewHead(post: Post) {
+  return [
+    "<title>404: This page could not be found.</title>",
+    '<meta name="robots" content="noindex, nofollow" />',
+    ...postHeadTags(post).filter((t) => /^<meta (property="og:|name="twitter:)/.test(t)),
+  ].join("\n    ");
+}
+
+function postHeadTags(post: Post) {
   const url = `${SITE}${postPath(post.slug)}`;
   const title = `${post.title} · Joe Reeve`;
   const image = `${SITE}/og/${post.slug}.png`;
@@ -68,5 +93,5 @@ export function postHead(post: Post) {
       mainEntityOfPage: url,
       url,
     }).replace(/</g, "\\u003c")}</script>`,
-  ].join("\n    ");
+  ];
 }

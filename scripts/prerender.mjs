@@ -1,5 +1,7 @@
 // Renders every route to static HTML after `vite build`, so crawlers and first
 // paint get the full page. Output: out/index.html, out/blog/<slug>/index.html, out/404.html.
+// Unlisted preview posts (src/blog/previews.ts) get the 404 page, noindex, with the
+// post's share tags and the app script kept so ?preview=<key> can swap the post in.
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -8,7 +10,7 @@ import { renderCard } from "./og.mjs";
 const out = fileURLToPath(new URL("../out/", import.meta.url));
 const ssr = fileURLToPath(new URL("../out-ssr/", import.meta.url));
 
-const { ogCards, render, renderNotFound, routes } = await import(new URL("entry-server.js", `file://${ssr}`).href);
+const { ogCards, previewPages, render, renderNotFound, routes } = await import(new URL("entry-server.js", `file://${ssr}`).href);
 
 // Preload the latin-subset faces the first screen uses, like next/font did.
 const fonts = readdirSync(`${out}assets`)
@@ -43,6 +45,14 @@ for (const route of routes) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}index.html`, page);
   console.log(`prerendered ${route}`);
+}
+
+for (const { route, head } of previewPages) {
+  const page = versionOgUrls(shell.replace(HEAD, head).replace("<!--app-html-->", renderNotFound()));
+  const dir = `${out}${route.replace(/^\//, "")}`;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}index.html`, page);
+  console.log(`prerendered ${route} (unlisted preview)`);
 }
 
 const notFound = shell

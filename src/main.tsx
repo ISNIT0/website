@@ -1,14 +1,31 @@
 import { StrictMode, type ReactNode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
+import { hasPreviewKey, previewFor } from "./blog/previews";
 import { startGlass } from "./lib/glass";
 
 // No cookie banner: cookieless for everyone, visits still recorded for replay.
 startGlass(false);
 
 const root = document.getElementById("root")!;
+// Production pages arrive prerendered; dev serves the bare shell, whose only child is
+// the <!--app-html--> placeholder comment, so look for an element, not any node.
+const isPrerendered = () => root.firstElementChild !== null;
 
-async function page(): Promise<ReactNode> {
+async function page(): Promise<ReactNode | null> {
+  // Unlisted post: the prerendered page is the 404, swapped for the post only with the key.
+  const preview = previewFor(location.pathname);
+  if (preview) {
+    if (!hasPreviewKey(location.search)) {
+      if (isPrerendered()) return null;
+      const { NotFound } = await import("./NotFound");
+      return <NotFound />;
+    }
+    const [{ PostPage }, { default: post }] = await Promise.all([import("./blog/PostPage"), preview()]);
+    document.title = `${post.title} · Joe Reeve`;
+    root.replaceChildren();
+    return <PostPage post={post} preview />;
+  }
   // Blog code (and post content) loads only on blog pages.
   if (location.pathname.startsWith("/blog/")) {
     const [{ PostPage }, { postFor }] = await Promise.all([import("./blog/PostPage"), import("./routes")]);
@@ -19,8 +36,10 @@ async function page(): Promise<ReactNode> {
   return <App />;
 }
 
-const app = <StrictMode>{await page()}</StrictMode>;
+const content = await page();
 
-// Production HTML is prerendered (scripts/prerender.mjs); dev serves an empty shell.
-if (root.hasChildNodes()) hydrateRoot(root, app);
-else createRoot(root).render(app);
+if (content) {
+  const app = <StrictMode>{content}</StrictMode>;
+  if (isPrerendered()) hydrateRoot(root, app);
+  else createRoot(root).render(app);
+}

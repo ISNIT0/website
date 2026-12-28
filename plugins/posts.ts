@@ -61,14 +61,60 @@ function splitOutput(code: string, lang: string) {
   };
 }
 
+// Footnotes become hover cards. Definitions are `[^id]: text` lines (taken out of the
+// body); `[some words][^id]` puts the card on those words, and a bare `word[^id]`
+// on the word before it.
+const FOOTNOTE_DEF = /^\[\^([^\]\s]+)\]:[ \t]*(.+)\n?/gm;
+const FOOTNOTE_REF = /^\[((?:\\.|[^\\[\]])+)\]\[\^([^\]\s]+)\]/;
+
+function extractFootnotes(body: string) {
+  const notes = new Map<string, string>();
+  const rest = body
+    .replace(FOOTNOTE_DEF, (_, id: string, text: string) => {
+      if (notes.has(id)) throw new Error(`footnote [^${id}] is defined twice`);
+      notes.set(id, text.trim());
+      return "";
+    })
+    .replace(/(^|[^\]\w])([\p{L}\p{N}][\p{L}\p{N}'’-]*)\[\^([^\]\s]+)\]/gu, "$1[$2][^$3]");
+  return { notes, body: rest };
+}
+
+type FootnoteToken = Tokens.Generic & { id: string; tokens: Token[]; note: Token[] };
+
 export async function parsePost(src: string, slug: string): Promise<Post> {
-  const { data, body } = parseFrontmatter(src);
+  const { data, body: raw } = parseFrontmatter(src);
+  const { notes, body } = extractFootnotes(raw);
+  const usedNotes = new Set<string>();
   const hl = await getHighlighter();
   const toc: TocItem[] = [];
   const usedIds = new Set<string>();
 
   const marked = new Marked({
     gfm: true,
+    extensions: [
+      {
+        name: "footnote",
+        level: "inline",
+        start: (src) => src.indexOf("["),
+        tokenizer(src) {
+          const match = FOOTNOTE_REF.exec(src);
+          if (!match) return undefined;
+          const [raw, text, id] = match;
+          const note = notes.get(id);
+          if (note === undefined) throw new Error(`footnote [^${id}] has no definition`);
+          usedNotes.add(id);
+          return { type: "footnote", raw, id, tokens: this.lexer.inlineTokens(text), note: this.lexer.inlineTokens(note) };
+        },
+        renderer(token) {
+          const t = token as FootnoteToken;
+          const id = `fn-${slugify(t.id)}`;
+          return (
+            `<span class="fn" tabindex="0" aria-describedby="${id}">${this.parser.parseInline(t.tokens)}` +
+            `<span class="fn-card" role="tooltip" id="${id}">${this.parser.parseInline(t.note)}</span></span>`
+          );
+        },
+      },
+    ],
     renderer: {
       // Same rule as the homepage: other people's sites are nofollow, new tab.
       link({ href, title, tokens }) {
@@ -132,6 +178,10 @@ export async function parsePost(src: string, slug: string): Promise<Post> {
   }
   flush();
 
+  for (const id of notes.keys()) {
+    if (!usedNotes.has(id)) throw new Error(`footnote [^${id}] is never referenced`);
+  }
+
   const words = body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
 
   return {
@@ -143,8 +193,10 @@ export async function parsePost(src: string, slug: string): Promise<Post> {
     description: data.description?.replace(/\\n/g, "\n") ?? data.dek ?? firstSentence(body),
     showDek: Boolean(data.dek),
     date: data.date,
+    kind: data.kind ?? "Essay",
     cardImage: data.card,
     cardDek: data.card_dek !== "false",
+    dropCap: data.drop_cap !== "false",
     readingMinutes: Math.max(1, Math.round(words / 230)),
     toc,
     blocks,

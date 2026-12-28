@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { formatDate } from "@/lib/articles";
 import { AgentLoop } from "./AgentLoop";
 import { CodeBlock } from "./CodeBlock";
+import { useFootnoteCards } from "./footnotes";
 import { postPath, posts } from "./posts";
 import { TokenFilter } from "./TokenFilter";
 import type { Block, Post, TocItem } from "./types";
@@ -23,6 +24,8 @@ function BlockView({ block }: { block: Block }) {
 function neighbours(post: Post) {
   const byDate = [...posts].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const i = byDate.findIndex((p) => p.slug === post.slug);
+  // Unlisted previews are not in the list, so they get no neighbours.
+  if (i < 0) return {};
   return { previous: byDate[i - 1], next: byDate[i + 1] };
 }
 
@@ -140,10 +143,22 @@ function TableOfContents({ toc }: { toc: TocItem[] }) {
   );
 }
 
-export function PostPage({ post }: { post: Post }) {
+/** Shown on unlisted posts opened with the preview key (src/blog/previews.ts). */
+function PreviewBanner() {
+  return (
+    <div className="post-preview-banner" role="note">
+      <span className="post-eyebrow-sm">Preview</span>
+      <span>Not public yet. Only people with this link can see this post.</span>
+    </div>
+  );
+}
+
+export function PostPage({ post, preview = false }: { post: Post; preview?: boolean }) {
+  useFootnoteCards();
   return (
     <>
       <ReadingProgress />
+      {preview ? <PreviewBanner /> : null}
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8">
         <a href="/" className="post-home eyebrow">
           <img src="/joe-reeve.webp" alt="" width={176} height={207} className="h-8 w-auto" />
@@ -157,7 +172,7 @@ export function PostPage({ post }: { post: Post }) {
       <main className="post-layout">
         <header className="post-hero">
           <p className="eyebrow text-gray-400">
-            Essay
+            {post.kind}
             <span className="mx-2 text-gray-300" aria-hidden="true">·</span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span className="mx-2 text-gray-300" aria-hidden="true">·</span>
@@ -172,7 +187,7 @@ export function PostPage({ post }: { post: Post }) {
           {post.toc.length > 0 ? <TableOfContents toc={post.toc} /> : null}
         </aside>
 
-        <article id="post-body" className="post-body">
+        <article id="post-body" className={post.dropCap ? "post-body post-drop-cap" : "post-body"}>
           {post.blocks.map((block, i) => (
             <BlockView key={i} block={block} />
           ))}

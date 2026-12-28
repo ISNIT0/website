@@ -26,6 +26,25 @@
   transform-origin: left;
 }
 
+/* Unlisted post opened with the preview key. */
+.post-preview-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.7rem 1.5rem;
+  border-bottom: 1px solid #ecd98a;
+  background: var(--highlight);
+  color: #4a3f12;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.post-preview-banner .post-eyebrow-sm {
+  font-weight: 700;
+}
+
 .post-home {
   display: inline-flex;
   align-items: center;
@@ -161,7 +180,7 @@
 .post-body ol {
   margin: 0 0 1.35em;
 }
-.post-body > div:first-child > p:first-child::first-letter {
+.post-drop-cap > div:first-child > p:first-child::first-letter {
   float: left;
   margin: 0.06em 0.12em 0 0;
   font-size: 4.4em;
@@ -697,4 +716,82 @@
   height: auto;
   margin: 0.25em auto 1.6em;
   border-radius: 8px;
+}
+
+/* Footnotes as hover cards (posts plugin: `[words][^id]`). The words get a wavy
+   underline; hovering or focusing them (tap on phones) opens the note.
+   footnotes.ts positions the card; without it the card opens above the words. */
+.fn {
+  position: relative;
+  cursor: help;
+  text-decoration: underline wavy;
+  text-decoration-color: #b5b5b5;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color 0.2s;
+}
+.fn:hover,
+.fn:focus {
+  text-decoration-color: #000;
+  outline: none;
+}
+.fn:focus-visible {
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #000;
+}
+.fn-card {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 0;
+  z-index: 40;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1.5rem));
+  padding: 0.85rem 1.05rem 0.95rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.28);
+  color: #3a3a3a;
+  font-size: 0.95rem;
+  font-style: normal;
+  line-height: 1.55;
+  text-align: left;
+  white-space: normal;
+  cursor: auto;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0s 0.15s;
+}
+.fn-card-below {
+  transform: translateY(-4px);
+}
+/* Bridges the gap between words and card so the pointer can cross it. */
+.fn-card::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 0.8rem;
+}
+.fn-card-below::after {
+  inset: auto 0 100%;
+}
+.fn:hover > .fn-card,
+.fn:focus > .fn-card {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fn-card,
+  .fn-card-below {
+    transform: none;
+  }
 }
