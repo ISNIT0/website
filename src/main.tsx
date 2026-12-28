@@ -5,7 +5,7 @@ import { hasPreviewKey, previewFor } from "./blog/previews";
 import { startGlass } from "./lib/glass";
 import { startMeta } from "./lib/meta";
 
-// The cookie question below is only about Meta: this stays cookieless for everyone, visits still recorded for replay.
+// The cookie question below is only about Meta: this stays cookieless for everyone, with a sample of visits recorded for replay.
 startGlass(false);
 
 const root = document.getElementById("root")!;

@@ -3,9 +3,9 @@
  * served from https://simmsreeve.com/_glass (dashboard: https://simmsreeve.com/_glass/app). It stores
  * nothing on the device until the visitor accepts cookies (a daily-rotating
  * scrambled id is worked out on the server instead); after Accept it keeps a
- * device id in localStorage. Every visit is recorded for session replay with
- * every form input masked; before Accept the recording stores nothing on the
- * device, and after Reject nothing is recorded.
+ * device id in localStorage. A quarter of visits, and every visit with an error,
+ * are recorded for session replay with every form input masked; before Accept the
+ * recording stores nothing on the device, and after Reject nothing is recorded.
  *
  * The script is loaded once; calls made before it arrives are queued.
  */
@@ -57,9 +57,12 @@ export function startGlass(consented: boolean): void {
   script.src = `${HOST}/s.js`;
   script.dataset.project = PROJECT;
   script.dataset.persistence = consented ? "localStorage" : "cookieless";
-  // Record every visit for replay (inputs masked). Before consent, or with no banner,
-  // the recording stores nothing on the device either.
-  script.dataset.replaySampleRate = "1";
+  // Record a quarter of visits for replay, and every visit with an error (inputs masked).
+  // Recording all of them filled the replay index with 48,000 sessions on the day a post
+  // went viral (21 Dec 2026). Before consent, or with no banner, the recording stores
+  // nothing on the device either.
+  script.dataset.replaySampleRate = "0.25";
+  script.dataset.replayOnErrorSampleRate = "1";
   script.dataset.replayCookieless = "true";
   document.head.appendChild(script);
 }
