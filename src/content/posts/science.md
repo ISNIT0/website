@@ -2,6 +2,7 @@
 title: Science Has a Coordination Problem
 date: 2026-12-28
 drop_cap: false
+card: flasks.png
 ---
 
 I’m about to commit the cardinal sin of any engineer: Express an opinion on science.
