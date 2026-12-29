@@ -16,5 +16,5 @@
   "route": "simmsreeve.com/_glass/*",
   "retentionDays": null,
   "eu": true,
-  "version": "0.8.5"
+  "version": "0.8.7"
 }
